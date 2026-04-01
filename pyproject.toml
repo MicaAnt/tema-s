@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "temas"
+version = "0.1.0"
+description = "TEMA-S: a symbolic computer-assisted composition laboratory built around a VAE workflow."
+readme = "journal/README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Micael Antunes" }
+]
+dependencies = [
+  "gradio>=4.44",
+  "pretty_midi>=0.2.10",
+  "music21>=9.0",
+  "matplotlib>=3.8"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0"
+]
+
+[tool.setuptools]
+packages = ["temas", "temas.model", "temas.midi", "temas.ui"]
