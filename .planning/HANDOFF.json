@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-04-01T19:08:05.189Z",
+  "phase": "1",
+  "phase_name": "Ingestion & Authorial Contract",
+  "phase_dir": ".planning/phases/01-ingestion-authorial-contract",
+  "plan": 3,
+  "task": 3,
+  "total_tasks": 3,
+  "status": "paused",
+  "completed_tasks": [
+    {
+      "id": 1,
+      "name": "Repo scaffold, warning-style doc, and journal ritual",
+      "status": "done",
+      "commit": "a96945f"
+    },
+    {
+      "id": 2,
+      "name": "Two-MIDI intake, warning analysis, and narrow model adapter",
+      "status": "done",
+      "commit": "a96945f"
+    },
+    {
+      "id": 3,
+      "name": "Gradio lab shell integrating Upload -> Encode/Decode -> Warnings -> Inspect",
+      "status": "done",
+      "commit": "a96945f"
+    }
+  ],
+  "remaining_tasks": [
+    {
+      "id": 1,
+      "name": "Refresh formal GSD state so execution status matches implemented reality",
+      "status": "not_started"
+    },
+    {
+      "id": 2,
+      "name": "Decide whether local MIDI examples and temas.egg-info should be tracked or ignored",
+      "status": "not_started"
+    },
+    {
+      "id": 3,
+      "name": "Resume manual UI testing and collect additional process notes before Phase 2",
+      "status": "not_started"
+    }
+  ],
+  "blockers": [
+    {
+      "description": "The current adapter is still a placeholder and does not yet connect to the real VAE workflow.",
+      "type": "technical",
+      "workaround": "Use Phase 1 UI for warning-aware inspection only, and treat the current shell as infrastructure."
+    },
+    {
+      "description": "The formal GSD STATE.md file is stale and still reports Phase 1 as unexecuted.",
+      "type": "technical",
+      "workaround": "Rely on summaries, journal notes, and this handoff until state is refreshed."
+    }
+  ],
+  "human_actions_pending": [
+    {
+      "action": "Run the UI again with the two local MIDI files and continue noting issues discovered through practice.",
+      "context": "Hands-on UI use already surfaced important design questions about meter handling and chunked reconstruction.",
+      "blocking": false
+    },
+    {
+      "action": "Decide whether temas/midiFiles should stay inside the repo as examples.",
+      "context": "These files were useful for testing, but their long-term role in the repo has not been decided.",
+      "blocking": false
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Keep the app language in English while allowing process notes in Portuguese.",
+      "rationale": "The interface should stay stable and didactic, while artistic reflection remains natural to write.",
+      "phase": "1"
+    },
+    {
+      "decision": "Treat long MIDI support as a future chunking/concatenation strategy rather than a hard limitation of the interface.",
+      "rationale": "The model is locally constrained to short segments, but the interface should remain permissive and transparent.",
+      "phase": "1"
+    },
+    {
+      "decision": "Interpret meter support more musically as binary/quaternary families in future work, instead of relying on a literal string set.",
+      "rationale": "For the model, 2/2, 2/4, and 2/8 are conceptually related even if preprocessing remains a hard problem.",
+      "phase": "1"
+    }
+  ],
+  "uncommitted_files": [
+    ".continue-here.md",
+    ".planning/ROADMAP.md",
+    ".planning/phases/999.1-flexible-meter-preparation-chunked-concatenation/NOTES.md",
+    "journal/2026-04-01-phase-01-ui-first-run.md",
+    "temas.egg-info/",
+    "temas/midiFiles/"
+  ],
+  "next_action": "Open the UI again, rerun the two MIDI test, and continue documenting the musical/technical issues discovered during direct use.",
+  "context_notes": "The most valuable progress came from personally running the UI and noticing how quickly practical interaction exposed questions about meter preparation, chunking, and the gap between current infrastructure and future compositional power."
+}
