@@ -2,10 +2,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
-
 from temas.midi.intake import load_two_sources
 from temas.model.adapter import TemaSModelAdapter
+from temas.model.preview import build_preview_artifacts
+from temas.ui.inspect import summarize_morph_result, summarize_morph_run
+from temas.ui.session_store import load_session, save_session
+from temas.ui.view_models import MorphWorkbenchSession
 
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures" / "morphing"
@@ -29,6 +31,10 @@ def _build_pair(*, long_form: bool = False):
         metadata_a={"meter": "4/4", "quantization": "1/16", "segment_bars": bars},
         metadata_b={"meter": "4/4", "quantization": "1/16", "segment_bars": bars},
     )
+
+
+def _build_run(*, long_form: bool = False, morph_count: int = 3):
+    return TemaSModelAdapter().load_model().morph(_build_pair(long_form=long_form), morph_count=morph_count)
 
 
 def test_adapter_morphs_source_pair() -> None:
@@ -56,12 +62,12 @@ def test_morph_count_means_number_of_intermediates() -> None:
         "04-of-05",
         "05-of-05",
     ]
-    assert [result.interpolation_position for result in run.results] == [
-        pytest.approx(1 / 6),
-        pytest.approx(2 / 6),
-        pytest.approx(3 / 6),
-        pytest.approx(4 / 6),
-        pytest.approx(5 / 6),
+    assert [round(result.interpolation_position, 6) for result in run.results] == [
+        round(1 / 6, 6),
+        round(2 / 6, 6),
+        round(3 / 6, 6),
+        round(4 / 6, 6),
+        round(5 / 6, 6),
     ]
     assert all(result.decoded_output.payload["symbolic_summary"]["morph_count"] == 5 for result in run.results)
 
@@ -80,26 +86,71 @@ def test_chunked_morph_run_carries_approximation_notes() -> None:
 
 
 def test_preview_audio_artifact_is_generated() -> None:
-    _require_wave_zero_fixture(SHORT_MIDI)
-    pytest.xfail("Wave 0 scaffold: preview audio arrives in Plan 02.")
+    run = _build_run()
+    preview = build_preview_artifacts(run.results[0])
+
+    assert preview.result_id == run.results[0].result_id
+    assert preview.audio.status == "ready"
+    assert preview.audio.sample_rate == 44_100
+    assert preview.audio.sample_count > 0
+    assert preview.audio.samples is not None
+    assert any(line.startswith("Audio preview: ready") for line in preview.summary_lines)
 
 
 def test_piano_roll_figure_is_generated() -> None:
-    _require_wave_zero_fixture(SHORT_MIDI)
-    pytest.xfail("Wave 0 scaffold: piano-roll rendering arrives in Plan 02.")
+    run = _build_run()
+    preview = build_preview_artifacts(run.results[0])
+
+    assert preview.piano_roll.status == "ready"
+    assert preview.piano_roll.figure is not None
+    assert preview.piano_roll.image_bytes is not None
+    assert len(preview.piano_roll.image_bytes) > 0
+    assert preview.piano_roll.note_count == len(run.results[0].decoded_output.payload["symbolic_notes"])
+    assert preview.piano_roll.dimensions is not None
 
 
 def test_compare_payload_contains_sources_and_results() -> None:
-    _require_wave_zero_fixture(SHORT_MIDI)
-    _require_wave_zero_fixture(LONG_MIDI)
-    pytest.xfail("Wave 0 scaffold: comparison payload arrives in Plan 02.")
+    run = _build_run(long_form=True, morph_count=2)
+    run_summary = summarize_morph_run(run)
+    result_summary = summarize_morph_result(run.results[0])
+
+    assert "Sources:" in "\n".join(run_summary.lines)
+    assert "Chunking: yes" in "\n".join(run_summary.lines)
+    assert any(line.startswith("Audio preview:") for line in result_summary.lines)
+    assert any(line.startswith("Piano roll:") for line in result_summary.lines)
 
 
 def test_session_exposes_multiple_variants() -> None:
-    _require_wave_zero_fixture(SHORT_MIDI)
-    pytest.xfail("Wave 0 scaffold: session variant inspection arrives in Plan 02.")
+    session = MorphWorkbenchSession(pair=_build_pair())
+    run = _build_run(morph_count=4)
+    run_view = session.append_run(run)
+
+    assert len(run_view.results) == 4
+    assert [result.result_id for result in run_view.results] == ["01-of-04", "02-of-04", "03-of-04", "04-of-04"]
+    assert session.selected_run_id == run_view.run_id
+    assert session.selected_result() is not None
+    assert session.selected_result().preview.result_id == "01-of-04"
 
 
-def test_session_accumulates_runs() -> None:
-    _require_wave_zero_fixture(SHORT_MIDI)
-    pytest.xfail("Wave 0 scaffold: session accumulation arrives in Plan 02.")
+def test_session_accumulates_runs(tmp_path: Path) -> None:
+    session = MorphWorkbenchSession(pair=_build_pair())
+    first = session.append_run(_build_run(morph_count=2))
+    second = session.append_run(_build_run(long_form=True, morph_count=3))
+
+    assert len(session.runs) == 2
+    assert session.runs[0].run_id == first.run_id
+    assert session.runs[1].run_id == second.run_id
+    assert session.selected_run_id == second.run_id
+    assert session.is_dirty is True
+
+    save_result = save_session(session, tmp_path / "saved-session")
+    loaded = load_session(save_result.session_dir).session
+
+    assert save_result.manifest_path.exists()
+    assert len(loaded.runs) == 2
+    assert loaded.saved_session_path == save_result.session_dir
+    assert loaded.is_dirty is False
+    assert loaded.runs[0].results[0].audio_path is not None
+    assert loaded.runs[0].results[0].audio_path.exists()
+    assert loaded.runs[0].results[0].piano_roll_path is not None
+    assert loaded.runs[0].results[0].piano_roll_path.exists()
