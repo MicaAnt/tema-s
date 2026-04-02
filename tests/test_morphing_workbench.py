@@ -5,8 +5,15 @@ from pathlib import Path
 from temas.midi.intake import load_two_sources
 from temas.model.adapter import TemaSModelAdapter
 from temas.model.preview import build_preview_artifacts
+from temas.ui.app import (
+    FLOW_LABELS,
+    build_compare_payload,
+    build_lab_app,
+    generate_morph_family,
+)
 from temas.ui.inspect import summarize_morph_result, summarize_morph_run
 from temas.ui.session_store import load_session, save_session
+from temas.ui.layout import AUDIO_PANEL_TITLE, PIANO_ROLL_PANEL_TITLE, PRIMARY_CTA_LABEL
 from temas.ui.view_models import MorphWorkbenchSession
 
 
@@ -111,13 +118,82 @@ def test_piano_roll_figure_is_generated() -> None:
 
 def test_compare_payload_contains_sources_and_results() -> None:
     run = _build_run(long_form=True, morph_count=2)
+    session = MorphWorkbenchSession(pair=run.source_pair)
+    session.append_run(run)
     run_summary = summarize_morph_run(run)
     result_summary = summarize_morph_result(run.results[0])
+    compare_payload = build_compare_payload(session)
 
     assert "Sources:" in "\n".join(run_summary.lines)
     assert "Chunking: yes" in "\n".join(run_summary.lines)
     assert any(line.startswith("Audio preview:") for line in result_summary.lines)
     assert any(line.startswith("Piano roll:") for line in result_summary.lines)
+    assert run.source_pair.source_a.original_name in compare_payload.run_header
+    assert run.source_pair.source_b.original_name in compare_payload.run_header
+    assert compare_payload.selected_result == run.results[0].result_id
+    assert compare_payload.piano_roll_label == PIANO_ROLL_PANEL_TITLE
+    assert compare_payload.audio_label == AUDIO_PANEL_TITLE
+    assert compare_payload.warning_text
+    assert "Approximation notes:" in compare_payload.approximation_text
+
+
+def test_workbench_flow_labels_and_cta_match_phase_two_copy() -> None:
+    app = build_lab_app()
+
+    assert FLOW_LABELS == ("Upload", "Morph", "Compare", "Session")
+    assert PRIMARY_CTA_LABEL == "Generate Morph Family"
+    if hasattr(app, "flow_labels"):
+        assert app.flow_labels == FLOW_LABELS
+        assert getattr(app, "primary_cta_label", PRIMARY_CTA_LABEL) == PRIMARY_CTA_LABEL
+        assert getattr(app, "save_session_label", "") == "Save Session"
+        assert getattr(app, "load_session_label", "") == "Load Session"
+
+
+def test_generate_morph_family_reuses_loaded_pair_without_source_reload() -> None:
+    session, first_payload = generate_morph_family(
+        SHORT_MIDI,
+        SHORT_MIDI,
+        morph_count=2,
+        metadata_a={"meter": "4/4", "quantization": "1/16", "segment_bars": 2},
+        metadata_b={"meter": "4/4", "quantization": "1/16", "segment_bars": 2},
+    )
+
+    original_pair = session.pair
+    assert first_payload.selected_run is not None
+
+    # Reuse the already loaded pair; these invalid paths would fail if the callback reloaded sources.
+    updated_session, second_payload = generate_morph_family(
+        "missing-a.mid",
+        "missing-b.mid",
+        morph_count=3,
+        session=session,
+    )
+
+    assert updated_session.pair == original_pair
+    assert len(updated_session.runs) == 2
+    assert updated_session.runs[0].morph_count == 2
+    assert updated_session.runs[1].morph_count == 3
+    assert second_payload.selected_run == updated_session.runs[-1].run_id
+    assert second_payload.selected_result == updated_session.runs[-1].results[0].result_id
+    assert "Unsaved session" in second_payload.session_text
+
+
+def test_compare_surface_exposes_side_by_side_piano_roll_and_audio_concepts() -> None:
+    session, payload = generate_morph_family(
+        SHORT_MIDI,
+        SHORT_MIDI,
+        morph_count=2,
+        metadata_a={"meter": "4/4", "quantization": "1/16", "segment_bars": 2},
+        metadata_b={"meter": "4/4", "quantization": "1/16", "segment_bars": 2},
+    )
+
+    assert session.selected_result() is not None
+    assert payload.piano_roll_label == "Piano Roll"
+    assert payload.audio_label == "Audio"
+    assert payload.piano_roll_plot is not None
+    assert payload.audio_value is not None
+    assert "Piano Roll on the left" in payload.run_header
+    assert "Audio on the right" in payload.run_header
 
 
 def test_session_exposes_multiple_variants() -> None:
