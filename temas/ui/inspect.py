@@ -1,7 +1,9 @@
-"""Inspection helpers for Phase 1 encode/decode output."""
+"""Inspection helpers for Phase 1 decode results and Phase 2 morph previews."""
 
 from __future__ import annotations
 
+from temas.model.morphing import MorphResult, MorphRun
+from temas.model.preview import build_preview_artifacts
 from temas.midi.types import DecodeResult, WarningRecord
 
 from .view_models import InspectionSummary
@@ -48,3 +50,32 @@ def render_inspection_text(results: list[DecodeResult]) -> str:
         blocks.append(summary.title)
         blocks.extend(summary.lines)
     return "\n".join(blocks)
+
+
+def summarize_morph_result(result: MorphResult) -> InspectionSummary:
+    """Render compact preview-aware result metadata for the workbench."""
+
+    artifacts = build_preview_artifacts(result)
+    return InspectionSummary(
+        source_id=result.decoded_output.source_id,
+        title=f"Morph result {result.result_id}",
+        lines=[
+            *artifacts.summary_lines,
+            f"Warnings carried: {len(result.warnings)}",
+            f"Approximation notes: {len(result.approximations)}",
+        ],
+    )
+
+
+def summarize_morph_run(run: MorphRun) -> InspectionSummary:
+    """Render run-level summary lines for accumulated morph families."""
+
+    lines = [
+        f"Run ID: {run.run_id}",
+        f"Sources: {run.source_pair.source_a.original_name} -> {run.source_pair.source_b.original_name}",
+        f"Intermediates: {run.morph_count}",
+        f"Chunking: {'yes' if run.chunk_plan and run.chunk_plan.uses_chunking else 'no'}",
+        f"Warnings carried: {len(run.warnings)}",
+        f"Approximation notes: {len(run.approximations)}",
+    ]
+    return InspectionSummary(source_id=run.source_pair.source_a.source_id, title="Morph run", lines=lines)
