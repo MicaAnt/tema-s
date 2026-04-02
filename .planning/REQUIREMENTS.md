@@ -27,14 +27,14 @@
 - [ ] **TRAN-03**: User can run `projection` by combining harmonic and textural representations from different sources.
 - [x] **TRAN-04**: User can control the number of generated morph intermediates.
 - [ ] **TRAN-05**: User can control essential local sampling parameters around a latent representation.
-- [ ] **TRAN-06**: User can generate multiple result variants without reloading the source MIDIs.
+- [x] **TRAN-06**: User can generate multiple result variants without reloading the source MIDIs.
 
 ### Preview and Comparison
 
-- [ ] **PREV-01**: User can audition generated results through a simple synthesized audio preview.
-- [ ] **PREV-02**: User can visualize source and generated material in piano-roll form.
+- [x] **PREV-01**: User can audition generated results through a simple synthesized audio preview.
+- [x] **PREV-02**: User can visualize source and generated material in piano-roll form.
 - [ ] **PREV-03**: User can compare original and generated variants within the interface.
-- [ ] **PREV-04**: User can inspect more than one generated variant during a session.
+- [x] **PREV-04**: User can inspect more than one generated variant during a session.
 - [ ] **PREV-05**: User can focus listening on a minimal excerpt/segment if that can be implemented without destabilizing v1.
 
 ### Export
@@ -98,11 +98,11 @@
 | TRAN-03 | Phase 4 | Pending |
 | TRAN-04 | Phase 2 | Complete |
 | TRAN-05 | Phase 3 | Pending |
-| TRAN-06 | Phase 2 | Pending |
-| PREV-01 | Phase 2 | Pending |
-| PREV-02 | Phase 2 | Pending |
+| TRAN-06 | Phase 2 | Complete |
+| PREV-01 | Phase 2 | Complete |
+| PREV-02 | Phase 2 | Complete |
 | PREV-03 | Phase 2 | Pending |
-| PREV-04 | Phase 2 | Pending |
+| PREV-04 | Phase 2 | Complete |
 | PREV-05 | Phase 4 | Pending |
 | EXPT-01 | Phase 5 | Pending |
 | EXPT-02 | Phase 5 | Pending |
