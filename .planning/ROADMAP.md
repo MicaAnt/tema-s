@@ -12,7 +12,7 @@ TEMA-S v1 delivers a usable authorial composition tool before it chases breadth:
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Ingestion & Authorial Contract** - Establish the warning-aware two-MIDI intake, stable model adapter, app shell, and artistic process baseline.
+- [x] **Phase 1: Ingestion & Authorial Contract** - Establish the warning-aware two-MIDI intake, stable model adapter, app shell, and artistic process baseline.
 - [ ] **Phase 2: Morphing Workbench** - Deliver the first complete authorial workflow around morphing with preview and comparison.
 - [ ] **Phase 3: Sampling Expansion** - Add controlled sampling so one source can generate reusable variant families.
 - [ ] **Phase 4: Projection & Focused Audition** - Add projection and excerpt-focused listening for more deliberate hybrid exploration.
@@ -30,7 +30,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The app presents input setup, model readiness, and next actions in a way that feels like a repeatable authorial tool rather than a loose notebook workflow.
   4. The supported VAE adapter can encode and decode loaded material through one stable path that later phases can reuse without reinterpreting the contract.
   5. The project already contains markdown process notes and phase rituals for listening-based review and a creative exercise tied to the loaded material.
-**Plans**: TBD
+**Plans**:
+- [x] 01-01: Project scaffold, warning style, and journal ritual
+- [x] 01-02: Two-MIDI intake and stable adapter boundary
+- [x] 01-03: Gradio laboratory shell for upload, warnings, and inspect
 **UI hint**: yes
 
 ### Phase 2: Morphing Workbench
@@ -42,7 +45,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. User can work with material longer than the native model scope through an explicit chunking or concatenation strategy whose limits remain visible.
   3. User can audition generated morphs through synthesized playback and inspect them alongside the source material in piano-roll form.
   4. User can compare multiple generated variants within the same session without reloading the original MIDIs.
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 02-01-PLAN.md — Adapter-owned morph family contracts and chunked long-form pipeline
+- [ ] 02-02-PLAN.md — Preview/session models plus explicit save-load persistence
+- [ ] 02-03-PLAN.md — Gradio morphing workbench and side-by-side comparison surface
 **UI hint**: yes
 
 ### Phase 3: Sampling Expansion
@@ -79,6 +86,16 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: TBD
 **UI hint**: yes
 
+## Backlog
+
+### Phase 999.1: Flexible Meter Preparation & Chunked Concatenation (BACKLOG)
+**Goal:** Capture the future design for handling arbitrary-length MIDI material and broader binary/quaternary meter families without pretending the current model is rhythmically universal.
+**Requirements:** TBD
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (promote with $gsd-review-backlog when ready)
+
 ## Progress
 
 **Execution Order:**
@@ -86,8 +103,8 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Ingestion & Authorial Contract | 0/TBD | Not started | - |
-| 2. Morphing Workbench | 0/TBD | Not started | - |
+| 1. Ingestion & Authorial Contract | 3/3 | Complete | Yes |
+| 2. Morphing Workbench | 0/TBD | Next | - |
 | 3. Sampling Expansion | 0/TBD | Not started | - |
 | 4. Projection & Focused Audition | 0/TBD | Not started | - |
 | 5. Export & Downstream Validation | 0/TBD | Not started | - |
