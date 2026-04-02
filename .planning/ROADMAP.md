@@ -47,7 +47,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. User can compare multiple generated variants within the same session without reloading the original MIDIs.
 **Plans**: 3 plans
 Plans:
-- [ ] 02-01-PLAN.md — Adapter-owned morph family contracts and chunked long-form pipeline
+- [x] 02-01-PLAN.md — Adapter-owned morph family contracts and chunked long-form pipeline
 - [ ] 02-02-PLAN.md — Preview/session models plus explicit save-load persistence
 - [ ] 02-03-PLAN.md — Gradio morphing workbench and side-by-side comparison surface
 **UI hint**: yes
@@ -91,7 +91,7 @@ Plans:
 ### Phase 999.1: Flexible Meter Preparation & Chunked Concatenation (BACKLOG)
 **Goal:** Capture the future design for handling arbitrary-length MIDI material and broader binary/quaternary meter families without pretending the current model is rhythmically universal.
 **Requirements:** TBD
-**Plans:** 0 plans
+**Plans:** 1/3 plans executed
 
 Plans:
 - [ ] TBD (promote with $gsd-review-backlog when ready)
@@ -104,7 +104,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Ingestion & Authorial Contract | 3/3 | Complete | Yes |
-| 2. Morphing Workbench | 0/TBD | Next | - |
+| 2. Morphing Workbench | 1/3 | In Progress|  |
 | 3. Sampling Expansion | 0/TBD | Not started | - |
 | 4. Projection & Focused Audition | 0/TBD | Not started | - |
 | 5. Export & Downstream Validation | 0/TBD | Not started | - |

@@ -17,15 +17,15 @@
 - [ ] **PIPE-01**: System can load the current supported VAE model and its pretrained weights through a stable adapter interface.
 - [ ] **PIPE-02**: System can encode uploaded MIDI material into the model representation used by the current VAE workflow.
 - [ ] **PIPE-03**: System can decode model outputs back into symbolic musical material usable for preview and export.
-- [ ] **PIPE-04**: System can process material longer than the model's native segment assumptions through an explicit chunking/concatenation strategy.
+- [x] **PIPE-04**: System can process material longer than the model's native segment assumptions through an explicit chunking/concatenation strategy.
 - [ ] **PIPE-05**: System records when preprocessing or reconstruction is approximate because of model limitations.
 
 ### Transformations
 
 - [ ] **TRAN-01**: User can run `sampling` from encoded source material.
-- [ ] **TRAN-02**: User can run `morphing` between two source MIDIs.
+- [x] **TRAN-02**: User can run `morphing` between two source MIDIs.
 - [ ] **TRAN-03**: User can run `projection` by combining harmonic and textural representations from different sources.
-- [ ] **TRAN-04**: User can control the number of generated morph intermediates.
+- [x] **TRAN-04**: User can control the number of generated morph intermediates.
 - [ ] **TRAN-05**: User can control essential local sampling parameters around a latent representation.
 - [ ] **TRAN-06**: User can generate multiple result variants without reloading the source MIDIs.
 
@@ -91,12 +91,12 @@
 | PIPE-01 | Phase 1 | Pending |
 | PIPE-02 | Phase 1 | Pending |
 | PIPE-03 | Phase 1 | Pending |
-| PIPE-04 | Phase 2 | Pending |
+| PIPE-04 | Phase 2 | Complete |
 | PIPE-05 | Phase 1 | Pending |
 | TRAN-01 | Phase 3 | Pending |
-| TRAN-02 | Phase 2 | Pending |
+| TRAN-02 | Phase 2 | Complete |
 | TRAN-03 | Phase 4 | Pending |
-| TRAN-04 | Phase 2 | Pending |
+| TRAN-04 | Phase 2 | Complete |
 | TRAN-05 | Phase 3 | Pending |
 | TRAN-06 | Phase 2 | Pending |
 | PREV-01 | Phase 2 | Pending |
