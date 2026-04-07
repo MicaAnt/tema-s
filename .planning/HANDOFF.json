@@ -1,11 +1,11 @@
 {
   "version": "1.0",
-  "timestamp": "2026-04-03T18:23:55.116Z",
+  "timestamp": "2026-04-07T13:08:12.548Z",
   "phase": "02",
   "phase_name": "morphing-workbench",
   "phase_dir": ".planning/phases/02-morphing-workbench",
-  "plan": 8,
-  "task": 4,
+  "plan": 9,
+  "task": 1,
   "total_tasks": 6,
   "status": "paused",
   "completed_tasks": [
@@ -40,48 +40,80 @@
     {
       "id": 6,
       "name": "02-08 subphase D - first performance refactor",
-      "status": "in_progress",
-      "progress": "Implemented MIDI-first lazy-audio flow, cached backend reuse, chunk-latent reuse, and batched decode across alphas in adapter.morph."
+      "status": "done",
+      "progress": "Implemented MIDI-first lazy-audio flow, cached backend reuse, chunk-latent reuse, batched decode across alphas in adapter.morph, and removed duplicate interpolation work. Manual check on 2026-04-07 confirmed performance improved; latest short-fixture app-like 3-morph profile is about 8.03s."
+    },
+    {
+      "id": 7,
+      "name": "02-08 compositional debug cleanup",
+      "status": "done",
+      "progress": "Warning contrast, per-morph render slots, SoundFont-first/fallback audio labeling, manual test script updates, and BPM preservation are implemented. 02-08 is closed as sufficient to enter 02-09."
     }
   ],
   "remaining_tasks": [
     {
-      "id": 7,
-      "name": "02-08 subphase D - validate optimized runtime in live UI",
-      "status": "not_started"
-    },
-    {
       "id": 8,
-      "name": "02-08 subphase E - final audio UX pass",
-      "status": "not_started"
+      "name": "02-09 creative same-length morphing lab and musical journal",
+      "status": "in_progress",
+      "progress": "Creative diary folder created at journal/creative-diaries/phase-02 with current morphing state, corpus guide, and run diary."
     },
     {
       "id": 9,
-      "name": "02-08 task 2 - integrated human debug session before approval",
+      "name": "02-10 external MIDI export validation",
+      "status": "not_started"
+    },
+    {
+      "id": 10,
+      "name": "02-11 metadata, MIDI reading, and warning policy",
+      "status": "not_started"
+    },
+    {
+      "id": 11,
+      "name": "02-12 file length and total beat-count policy",
+      "status": "not_started"
+    },
+    {
+      "id": 12,
+      "name": "02-13 piano timbre and SoundFont rendering policy",
       "status": "not_started"
     }
   ],
   "blockers": [
     {
-      "description": "Performance is still not fully comfortable for iterative use even after the first decode-path optimization.",
+      "description": "Performance improved considerably and the latest short-fixture profile is about 8.03s for 3 morphs, but real MIDI manual validation is still required.",
       "type": "technical",
-      "workaround": "Resume by testing the optimized UI manually with 1 and 3 morphs and then decide whether another decode-path optimization pass is needed."
+      "workaround": "Run the manual test script with project MIDI and record 1-morph and 3-morph timings."
+    },
+    {
+      "description": "Audio rendering has per-morph slots in code, but the user still needs to validate whether the UI feels local enough for compositional comparison.",
+      "type": "technical",
+      "workaround": "Use the manual test script and verify each morph's result-specific render button."
+    },
+    {
+      "description": "Rendered audio now tries SoundFont first and falls back to a labeled lightweight piano-like synth; the timbre policy is still unresolved.",
+      "type": "technical",
+      "workaround": "This is routed to 02-13. If needed, mount a SoundFont and set TEMA_S_SOUNDFONT; otherwise keep MIDI as the primary artifact."
     },
     {
       "description": "Several planning artifacts still contain placeholder/TBD content.",
       "type": "technical",
       "workaround": "Do not treat those files as authoritative completion markers until they are cleaned up."
+    },
+    {
+      "description": "Metadata, MIDI reading, and warning policy remain conceptually muddy.",
+      "type": "planning",
+      "workaround": "This is routed to 02-11 after 02-10 external MIDI validation."
     }
   ],
   "human_actions_pending": [
     {
-      "action": "Launch the UI and test 1-morph and 3-morph runs on the optimized MIDI-first workbench.",
-      "context": "The code path improved materially, but the real checkpoint is whether manual testing now feels viable again.",
+      "action": "Run the creative same-length morphing lab in 02-09 and record each run in journal/creative-diaries/phase-02/RUNS.md.",
+      "context": "Read CURRENT-MORPHING-STATE.md and CORPUS-GUIDE.md first. 02-08 is closed; the next step is compositional exploration, not more hardening.",
       "blocking": true
     },
     {
-      "action": "Judge whether the new per-item MIDI actions and lazy audio flow are understandable enough for composition work.",
-      "context": "Subphase E should only be finalized after a real user pass.",
+      "action": "Identify generated MIDIs worth checking externally in 02-10.",
+      "context": "02-10 depends on outputs from the creative lab.",
       "blocking": true
     }
   ],
@@ -114,6 +146,26 @@
     {
       "decision": "Batching decode across alphas in adapter.morph is the current performance direction.",
       "rationale": "The first batched-decode pass brought the app-like 3-morph profile down to about 42 seconds.",
+      "phase": "02"
+    },
+    {
+      "decision": "Generated morph MIDI must preserve source BPM before creative lab work resumes.",
+      "rationale": "If exports play too fast, the same-length creative lab cannot produce trustworthy compositional notes.",
+      "phase": "02"
+    },
+    {
+      "decision": "Piano timbre work is moved to 02-13 instead of blocking 02-09.",
+      "rationale": "Real piano rendering requires a SoundFont/sampler policy, while the immediate creative lab can proceed with MIDI as the primary artifact.",
+      "phase": "02"
+    },
+    {
+      "decision": "Metadata, MIDI reading, and warning semantics are moved to 02-11.",
+      "rationale": "The model contract needs a focused policy stage to distinguish MIDI-read facts, user-provided metadata, heuristic inference, and warnings.",
+      "phase": "02"
+    },
+    {
+      "decision": "02-08 is closed as sufficient to enter 02-09.",
+      "rationale": "BPM is approved and remaining concerns are now tracked as explicit follow-up stages.",
       "phase": "02"
     }
   ],
@@ -173,6 +225,6 @@
     "tests/test_preview.py",
     "tests/test_real_morph_pipeline.py"
   ],
-  "next_action": "Launch the optimized UI and test whether 1-morph and 3-morph runs now feel viable enough; if not, continue subphase D with another decode-path optimization pass.",
-  "context_notes": "The session ended on a stronger footing than earlier ones: the project now has real profiling data, the main bottleneck is understood, and the first decode-batching optimization materially improved the app-like path. The next session should start with a manual checkpoint rather than more blind refactoring."
+  "next_action": "Start 02-09 creative same-length morphing lab using journal/creative-diaries/phase-02/RUNS.md; then 02-10 external MIDI export validation; then 02-11 metadata / MIDI reading / warning policy; then 02-12 file length / total beat-count policy; then 02-13 piano timbre / SoundFont rendering policy.",
+  "context_notes": "Paused immediately after opening 02-09. Manual testing on 2026-04-07 showed the comparison flow is good enough for controlled creative exploration. 02-08 is closed. BPM preservation is approved. 02-09 now has a dedicated creative diary folder with CURRENT-MORPHING-STATE.md, CORPUS-GUIDE.md, and RUNS.md. The user requested a new 02-11 for metadata, MIDI reading, and warning policy; the previous file-length policy moved to 02-12 and piano timbre moved to 02-13."
 }
