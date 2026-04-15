@@ -8,3 +8,7 @@ __pycache__/
 venv/
 .env
 .DS_Store
+saved-session/
+*.pt
+temas/midiFiles/scores/.mscbackup/
+*.mscz~
