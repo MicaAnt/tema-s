@@ -7,7 +7,7 @@ from pathlib import Path
 
 from temas.midi.types import DecodeResult, SourcePair, WarningRecord
 from temas.model.morphing import MorphResult, MorphRun
-from temas.model.preview import MorphPreviewArtifacts, build_preview_artifacts
+from temas.model.preview import MorphPreviewArtifacts, SourcePreviewArtifacts, build_preview_artifacts, build_source_preview
 
 
 @dataclass(slots=True)
@@ -48,7 +48,7 @@ class MorphResultViewModel:
 
     @classmethod
     def from_result(cls, result: MorphResult) -> "MorphResultViewModel":
-        preview = build_preview_artifacts(result)
+        preview = build_preview_artifacts(result, include_audio=False)
         return cls(
             result_id=result.result_id,
             position=result.position,
@@ -90,6 +90,7 @@ class MorphRunViewModel:
 class MorphWorkbenchSession:
     pair: SourcePair | None = None
     runs: list[MorphRunViewModel] = field(default_factory=list)
+    source_previews: dict[str, SourcePreviewArtifacts] = field(default_factory=dict)
     selected_run_id: str | None = None
     selected_result_id: str | None = None
     is_dirty: bool = False
@@ -97,13 +98,20 @@ class MorphWorkbenchSession:
 
     def append_run(self, run: MorphRun) -> MorphRunViewModel:
         run_view = MorphRunViewModel.from_run(run)
-        self.pair = run.source_pair
+        self.set_pair(run.source_pair)
         self.runs.append(run_view)
         self.selected_run_id = run_view.run_id
         if run_view.results:
             self.selected_result_id = run_view.results[0].result_id
         self.is_dirty = True
         return run_view
+
+    def set_pair(self, pair: SourcePair) -> None:
+        self.pair = pair
+        self.source_previews = {
+            pair.source_a.source_id: build_source_preview(pair.source_a, include_audio=False),
+            pair.source_b.source_id: build_source_preview(pair.source_b, include_audio=False),
+        }
 
     def select_result(self, run_id: str, result_id: str) -> None:
         self.selected_run_id = run_id

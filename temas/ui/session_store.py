@@ -78,6 +78,8 @@ def load_session(destination: str | Path) -> SessionLoadResult:
         saved_session_path=session_dir,
         runs=[_deserialize_run(run_data, session_dir) for run_data in manifest.get("runs", [])],
     )
+    if session.pair is not None:
+        session.set_pair(session.pair)
     session.mark_saved(session_dir)
     return SessionLoadResult(session=session, manifest_path=manifest_path)
 

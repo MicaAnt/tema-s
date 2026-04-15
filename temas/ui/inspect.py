@@ -15,7 +15,11 @@ def flatten_warnings(records: list[WarningRecord]) -> str:
 
     if not records:
         return "No warnings."
-    lines = [f"- [{record.stage}] {record.message}" for record in records]
+    lines = []
+    for record in records:
+        source_prefix = f"{record.source_label}: " if record.source_label else ""
+        detail = f" ({record.detail})" if record.detail else ""
+        lines.append(f"- [{record.stage}] {source_prefix}{record.message}{detail}")
     return "\n".join(lines)
 
 
