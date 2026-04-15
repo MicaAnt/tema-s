@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "temas"
 version = "0.1.0"
 description = "TEMA-S: a symbolic computer-assisted composition laboratory built around a VAE workflow."
-readme = "journal/README.md"
+readme = "README.md"
 requires-python = ">=3.11"
 authors = [
   { name = "Micael Antunes" }

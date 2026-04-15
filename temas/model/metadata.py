@@ -19,5 +19,5 @@ DEFAULT_MODEL_METADATA = ModelMetadata(
     authors=("Ziyu Wang", "Danni Liu", "Yizhou Wang", "Guanliang Chen", "Roger B. Dannenberg"),
     provenance="Wang et al., Learning interpretable representation for controllable polyphonic music generation, ISMIR 2020.",
     weights_path="temas/model/vendor/poly_dis/model_param/polydis-v1.pt",
-    notes="TEMA-S loads the vendored PolyDis checkpoint by default unless the user provides a compatible .pt override.",
+    notes="TEMA-S uses a local PolyDis checkpoint when available there by default; the public repository may require an explicit compatible .pt override.",
 )

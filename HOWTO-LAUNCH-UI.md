@@ -105,14 +105,18 @@ Use these two MIDI files during sessions:
 
 ## Weights Path
 
-Current safe default:
+Use one of these two options:
 
 ```text
 leave blank
 ```
 
+This works only if a compatible local checkpoint is already available at the default path expected by TEMA-S.
+
+Or provide an explicit `.pt` path in the UI field.
+
 Why:
-The field exists in the Phase 1 UI, but the real VAE loading path is still not wired in this stage.
+The current workbench does use the real PolyDis-backed morphing path, but the public repository does not bundle the large checkpoint file.
 
 ## One-Command Launch
 
