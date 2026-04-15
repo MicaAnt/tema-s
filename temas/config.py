@@ -3,5 +3,5 @@
 APP_TITLE = "TEMA-S"
 UI_LANGUAGE = "en"
 COMPOSER_CREDIT = "Composer: Micael Antunes"
-MODEL_AUTHOR_CREDIT = "Model authors: original VAE authors (to be specified in metadata)"
+MODEL_AUTHOR_CREDIT = "VAE Model from: Wang et al., Learning interpretable representation for controllable polyphonic music generation, ISMIR 2020."
 APP_TAGLINE = "A laboratory interface for symbolic computer-assisted composition"

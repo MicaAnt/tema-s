@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .analysis import analyze_source
-from .types import MidiSource, SourcePair
+from .types import MidiSource, SourcePair, WarningRecord
 
 
 def _build_source(source_id: str, midi_input: str | Path, metadata: dict[str, Any] | None = None) -> MidiSource:
@@ -30,4 +30,36 @@ def load_two_sources(
 
     analyzed_a = _build_source("source_a", source_a, metadata_a)
     analyzed_b = _build_source("source_b", source_b, metadata_b)
+    _append_pair_warnings(analyzed_a, analyzed_b)
     return SourcePair(source_a=analyzed_a, source_b=analyzed_b)
+
+
+def _append_pair_warnings(source_a: MidiSource, source_b: MidiSource) -> None:
+    beats_a = int(source_a.metadata.get("segment_bars", 2)) * 4
+    beats_b = int(source_b.metadata.get("segment_bars", 2)) * 4
+    if beats_a == beats_b:
+        return
+
+    detail = (
+        f"{source_a.original_name}: {beats_a} beats | "
+        f"{source_b.original_name}: {beats_b} beats. "
+        "This can destabilize morphing and projection."
+    )
+    source_a.warnings.append(
+        WarningRecord(
+            code="beat-count-mismatch",
+            message="Source pair has different total beat counts.",
+            detail=detail,
+            stage="analysis",
+            source_label=source_a.original_name,
+        )
+    )
+    source_b.warnings.append(
+        WarningRecord(
+            code="beat-count-mismatch",
+            message="Source pair has different total beat counts.",
+            detail=detail,
+            stage="analysis",
+            source_label=source_b.original_name,
+        )
+    )

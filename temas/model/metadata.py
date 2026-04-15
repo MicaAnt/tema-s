@@ -15,9 +15,9 @@ class ModelMetadata:
 
 
 DEFAULT_MODEL_METADATA = ModelMetadata(
-    model_name="Current supported VAE",
-    authors=("Original VAE authors",),
-    provenance="Referenced from the original project assets and demos.",
-    weights_path=None,
-    notes="Update authors and weights path as the clean TEMA-S repo stabilizes.",
+    model_name="PolyDisVAE",
+    authors=("Ziyu Wang", "Danni Liu", "Yizhou Wang", "Guanliang Chen", "Roger B. Dannenberg"),
+    provenance="Wang et al., Learning interpretable representation for controllable polyphonic music generation, ISMIR 2020.",
+    weights_path="temas/model/vendor/poly_dis/model_param/polydis-v1.pt",
+    notes="TEMA-S uses a local PolyDis checkpoint when available there by default; the public repository may require an explicit compatible .pt override.",
 )

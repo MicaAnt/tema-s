@@ -9,16 +9,20 @@ def test_build_lab_app_smoke_imports():
 
 
 
-def test_flow_labels_match_phase_one_order():
-    assert FLOW_LABELS == ("Upload", "Encode/Decode", "Warnings", "Inspect")
+def test_flow_labels_match_phase_two_order():
+    assert FLOW_LABELS == ("Upload", "Morph", "Compare", "Session")
 
 
 
-def test_fallback_shell_keeps_warning_panel_and_english_identity():
+def test_fallback_shell_keeps_compare_surface_and_english_identity():
     app = build_lab_app()
     if isinstance(app, FallbackLabApp):
-        assert app.warning_panel_title == "Warnings"
-        assert app.inspect_panel_title == "Inspect"
+        assert app.primary_cta_label == "Generate Morph Family"
+        assert app.compare_panel_title == "Compare"
+        assert app.session_panel_title == "Session"
+        assert app.save_session_label == "Save Session"
+        assert app.load_session_label == "Load Session"
+        assert app.compare_surface_labels == ("Piano Roll", "Audio")
         assert app.language == "en"
         assert "Composer:" in app.footer_text
         assert "Model authors:" in app.footer_text

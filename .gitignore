@@ -3,7 +3,15 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+*.egg-info/
 .venv/
 venv/
 .env
 .DS_Store
+.planning/
+CLAUDE.md
+.continue-here.md
+saved-session/
+*.pt
+temas/midiFiles/scores/.mscbackup/
+*.mscz~

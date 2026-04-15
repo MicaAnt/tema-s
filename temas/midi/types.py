@@ -16,6 +16,7 @@ class WarningRecord:
     severity: Literal["info", "warning"] = "warning"
     detail: str | None = None
     stage: Literal["upload", "analysis"] = "upload"
+    source_label: str | None = None
 
 
 @dataclass(slots=True)
