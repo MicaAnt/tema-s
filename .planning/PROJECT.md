@@ -77,6 +77,10 @@ The user is a composer, and that changes the project's success criteria. This is
 | Use semi-controlled warnings instead of hard restrictions | The model's limitations matter, but creative misuse is also musically valuable | — Pending |
 | Treat manual artistic validation as part of the system | Listening, comparison, export testing, and creative judgment are central to project quality | — Pending |
 | Integrate process writing and creative exercises into development | The project is both a software system and an artistic research practice | — Pending |
+| Keep the app language in English while allowing process notes in Portuguese | The interface should stay stable and didactic, while artistic reflection remains natural to write | Phase 1 |
+| Treat long MIDI support as a future chunking/concatenation strategy rather than a hard limitation of the interface | The model is locally constrained to short segments, but the interface should remain permissive and transparent | Phase 1 |
+| Treat meter compatibility as a broader binary/quaternary family problem instead of a literal supported-meter string list | The first manual UI runs showed that musical usefulness depends more on transparent preparation logic than on narrow label matching | Phase 1 |
+| Keep the current Phase 1 `Weights path` field optional while the adapter remains placeholder infrastructure | The shell is already useful for warning-aware inspection, but should not imply that a real VAE path is working before Phase 2 connects it | Phase 1 |
 
 ## Evolution
 
@@ -96,4 +100,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-01 after initialization*
+*Last updated: 2026-04-02 after Phase 1 state refresh*

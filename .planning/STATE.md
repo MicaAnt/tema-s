@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-04-02T13:04:52.763Z"
+status: replanning
+stopped_at: Phase 02 manual sign-off blocked by missing real model path and compare-family view
+last_updated: "2026-04-02T15:30:00.000Z"
 last_activity: 2026-04-02
 progress:
   total_phases: 6
   completed_phases: 1
-  total_plans: 6
-  completed_plans: 5
+  total_plans: 13
+  completed_plans: 8
   percent: 83
 ---
 
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-04-02)
 
 ## Current Position
 
-Phase: 02 (morphing-workbench) — EXECUTING
-Plan: 3 of 3
-Status: Ready to execute
+Phase: 02 (morphing-workbench)
+Plan: 09 of 13
+Status: Ready for creative same-length morphing lab
 Last activity: 2026-04-02
 
-Progress: [████████░░] 83%
+Progress: Phase 2 debug gate closed; milestone phase still in progress
 
 ## Performance Metrics
 
@@ -50,7 +50,7 @@ Progress: [████████░░] 83%
 **Recent Trend:**
 
 - Last 5 plans: 01-01, 01-02, 01-03, 02-01, 02-02
-- Trend: Phase 2 preview and session layer complete
+- Trend: Phase 2 preview/session layer complete, but manual sign-off exposed missing real-model capability
 
 | Phase 02-morphing-workbench P01 | 22 | 3 tasks | 6 files |
 | Phase 02 P02 | 8 min | 3 tasks | 5 files |
@@ -74,6 +74,9 @@ Recent decisions affecting current work:
 - [Phase 02]: Preview generation reads decoded symbolic notes from MorphResult outputs and stays downstream of the adapter contract.
 - [Phase 02]: Saved sessions use a JSON manifest plus explicit WAV and PNG preview artifacts instead of pickle or implicit browser state.
 - [Phase 02]: Workbench session state tracks accumulated runs and selected results through dedicated view models.
+- [Phase 02]: Manual sign-off is not approved until morphing is driven by the real model path rather than placeholder decoding.
+- [Phase 02]: The compare surface should show the full family of morph intermediates at once rather than requiring one-result-at-a-time inspection.
+- [Phase 02]: After backend and frontend integration, the phase includes an explicit debug/hardening step before final approval.
 
 ### Pending Todos
 
@@ -84,9 +87,33 @@ None yet.
 - The model's native assumptions are narrow, so warning language and approximation reporting must be designed before the interface overpromises arbitrary-MIDI fidelity.
 - The new repo should avoid inheriting structural sprawl from the reference repositories while still extracting their proven transformation logic.
 - The current adapter is still placeholder infrastructure, so Phase 2 should prioritize the first real model-backed morphing path rather than more shell polish.
+- The current TEMA-S `.venv` does not yet include `torch`, so real-model integration cannot run until dependencies are added.
+- Existing preprocessing logic is spread across `demovaebar-choro`, `genArts2025`, and `vae-tuning-texutres`; TEMA-S should distill that logic into new modules instead of importing repo sprawl.
 
 ## Session Continuity
 
-Last session: 2026-04-02T13:04:10.089Z
-Stopped at: Completed 02-02-PLAN.md
-Resume file: None
+Last session: 2026-04-07T00:00:00.000Z
+Stopped at: Phase 02 / 02-08 compositional debug cleanup planning
+Resume file: .planning/HANDOFF.json
+
+### 2026-04-07 Resume Context
+
+- Phase 2 remains in progress, but `02-08` is closed.
+- The latest manual check says performance improved considerably, but the workbench still needs one more optimization pass if possible.
+- `Render Audio For Selected Result` is not the right workflow; each morph needs its own local render action.
+- Rendered audio still does not sound piano-like enough for musical comparison.
+- Warning styling still has readability problems, including white text on a white/light surface.
+- The current goal is a compositional comparison flow: all morphs visible, each morph with MIDI/download and local render affordances, warnings readable, and runtime viable enough for repeated testing.
+- Manual tests for the next pass are tracked in `.planning/phases/02-morphing-workbench/02-08-MANUAL-TESTS.md`.
+
+### 2026-04-07 Manual Retest Update
+
+- The comparison flow is improving: morph cards, MIDI download, per-morph render actions, and source render actions are present.
+- `02-09` is now the next stage: creative same-length morphing lab and musical journal.
+- `02-09` diary folder is `journal/creative-diaries/phase-02/`.
+- Read `CURRENT-MORPHING-STATE.md` and `CORPUS-GUIDE.md` before logging runs in `RUNS.md`.
+- `02-10` is external MIDI export validation: open generated MIDI files outside TEMA-S and check whether they are usable.
+- `02-11` is metadata, MIDI reading, and warning policy: clarify what comes from MIDI files, user metadata, heuristics, and model assumptions.
+- `02-12` is file length policy: different source lengths / total beat counts require a separate design and implementation stage.
+- `02-13` is piano timbre policy: real piano audio needs a SoundFont/sampler; current fallback is synthetic and should not block the creative MIDI lab.
+- BPM preservation is now fixed in code for generated morph MIDI and was manually approved on 2026-04-07.
